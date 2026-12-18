@@ -189,3 +189,5 @@ alert("Átomos posicionados: " + posiciones.size);
 })();
 
 window.PRECV = PRECV;
+
+alert("PRECV cargado correctamente");
