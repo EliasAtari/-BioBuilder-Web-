@@ -101,10 +101,89 @@ const PRECV = (() => {
         };
     }
 
+function calcularPosiciones() {
+
+        const posiciones = new Map();
+        const visitados = new Set();
+
+        if (!atomos.length) return posiciones;
+
+        // Distribución inicial
+        const direcciones = [
+            [1, 0, 0],
+            [-1, 0, 0],
+            [0, 1, 0],
+            [0, -1, 0],
+            [0, 0, 1],
+            [0, 0, -1]
+        ];
+
+        function recorrer(atomo, posicion) {
+
+            if (visitados.has(atomo.id)) return;
+
+            visitados.add(atomo.id);
+            posiciones.set(atomo.id, posicion);
+
+            const conexiones = enlaces.filter(enlace =>
+                enlace.atomoA === atomo.id ||
+                enlace.atomoB === atomo.id
+            );
+
+            let indiceDireccion = 0;
+
+            for (const enlace of conexiones) {
+
+                const idVecino =
+                    enlace.atomoA === atomo.id
+                        ? enlace.atomoB
+                        : enlace.atomoA;
+
+                if (visitados.has(idVecino)) continue;
+
+                const vecino = atomos.find(a => a.id === idVecino);
+                if (!vecino) continue;
+
+                const distancia = calcularDistancia(
+                    atomo.elemento,
+                    vecino.elemento,
+                    enlace.orden
+                );
+
+                if (distancia === null) continue;
+
+                const direccion =
+                    direcciones[indiceDireccion % direcciones.length];
+
+                indiceDireccion++;
+
+                const nuevaPosicion = {
+                    x: posicion.x + direccion[0] * distancia,
+                    y: posicion.y + direccion[1] * distancia,
+                    z: posicion.z + direccion[2] * distancia
+                };
+
+                recorrer(vecino, nuevaPosicion);
+            }
+        }
+
+        for (const atomo of atomos) {
+
+            if (visitados.has(atomo.id)) continue;
+
+            recorrer(atomo, { x: 0, y: 0, z: 0 });
+        }
+
+alert("Átomos posicionados: " + posiciones.size);
+    
+        return posiciones;
+    }
+
     return {
         obtenerGeometria,
         calcularDistancia,
-        obtenerDominiosElectronicos
+        obtenerDominiosElectronicos,
+        calcularPosiciones
     };
 
 })();
