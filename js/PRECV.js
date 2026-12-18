@@ -34,11 +34,11 @@ const PRECV = (() => {
         Cl: 102
     };
 
-    function obtenerGeometria(cantidad) {
+function obtenerGeometria(cantidad) {
         return geometrías[cantidad] || null;
-    }
+}
 
-    function calcularDistancia(elementoA, elementoB, orden = 1) {
+function calcularDistancia(elementoA, elementoB, orden = 1) {
         const radioA = radiosCovalentes[elementoA];
         const radioB = radiosCovalentes[elementoB];
 
@@ -57,59 +57,80 @@ const PRECV = (() => {
         if (factor === undefined) return null;
 
         return (radioA + radioB) * factor;
+}
+
+// Obtener dominios
+function obtenerDominiosElectronicos(atomo) {
+
+    if (!atomo || !elementos[atomo.elemento]) {
+        return null;
     }
 
-    // Obtener dominios de un atomo
-    function obtenerDominiosElectronicos(atomo) {
+    const simbolo = atomo.elemento;
+    const electrones = electronesValencia[simbolo];
 
-        if (!atomo || !elementos[atomo.elemento]) {
-            return null;
-        }
+    if (electrones === undefined) return null;
 
-        const simbolo = atomo.elemento;
-        const electrones = electronesValencia[simbolo];
+    const enlacesReales = enlaces.filter(enlace =>
+        enlace.atomoA === atomo.id ||
+        enlace.atomoB === atomo.id
+    );
 
-        if (electrones === undefined) return null;
+    const enlacesH = enlacesImplicitos.filter(enlace =>
+        enlace.atomoA === atomo.id ||
+        enlace.atomoB === atomo.id
+    );
 
-        const enlacesAtomo = enlaces.filter(enlace =>
-            enlace.atomoA === atomo.id ||
-            enlace.atomoB === atomo.id
-        );
+    const dominiosEnlace =
+        enlacesReales.length + enlacesH.length;
 
-        const dominiosEnlace = enlacesAtomo.length;
+    // La valencia sí considera el orden del enlace.
+    const valenciaUsada = enlacesReales.reduce(
+        (total, enlace) => total + enlace.orden,
+        0
+    ) + enlacesH.reduce(
+        (total, enlace) => total + enlace.orden,
+        0
+    );
 
-        const valenciaUsada = enlacesAtomo.reduce(
-            (total, enlace) => total + enlace.orden,
-            0
-        );
+    const electronesRestantes = electrones - valenciaUsada;
 
-        // Estimación de libres
-        const electronesRestantes = electrones - valenciaUsada;
+    if (electronesRestantes < 0) return null;
 
-        if (electronesRestantes < 0) return null;
+    const paresLibres = Math.floor(electronesRestantes / 2);
 
-        const paresLibres = Math.floor(electronesRestantes / 2);
+    const dominiosTotales = dominiosEnlace + paresLibres;
 
-        const dominiosTotales = dominiosEnlace + paresLibres;
-
-        return {
-            atomoId: atomo.id,
-            dominiosEnlace,
-            paresLibres,
-            dominiosTotales,
-            geometriaElectronica: obtenerGeometria(dominiosTotales)
-        };
-    }
-
+    return {
+        atomoId: atomo.id,
+        dominiosEnlace,
+        paresLibres,
+        dominiosTotales,
+        geometriaElectronica: obtenerGeometria(dominiosTotales)
+    };
+}
+    
 function calcularPosiciones() {
 
-        const posiciones = new Map();
-        const visitados = new Set();
+    const posiciones = new Map();
+    
+    atomos.forEach(atomo => {
+    const dominios = PRECV.obtenerDominiosElectronicos(atomo);
 
-        if (!atomos.length) return posiciones;
+    alert(
+        "Átomo: " + atomo.elemento +
+        "\nEnlaces: " + dominios.dominiosEnlace +
+        "\nPares libres: " + dominios.paresLibres +
+        "\nDominios totales: " + dominios.dominiosTotales +
+        "\nGeometría electrónica: " + dominios.geometriaElectronica
+    );
+});
+    
+    const visitados = new Set();
 
-        // Distribución inicial
-        const direcciones = [
+    if (!atomos.length) return posiciones;
+    
+    const direcciones = [
             [1, 0, 0],
             [-1, 0, 0],
             [0, 1, 0],
@@ -118,7 +139,7 @@ function calcularPosiciones() {
             [0, 0, -1]
         ];
 
-        function recorrer(atomo, posicion) {
+    function recorrer(atomo, posicion) {
 
             if (visitados.has(atomo.id)) return;
 
@@ -165,7 +186,7 @@ function calcularPosiciones() {
 
                 recorrer(vecino, nuevaPosicion);
             }
-        }
+    }
 
         for (const atomo of atomos) {
 
