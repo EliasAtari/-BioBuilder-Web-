@@ -212,10 +212,14 @@ dibujo2D.addEventListener("click", (evento) => {
             atomoSeleccionado.dataset.atomoId
         );
 
-        if (herramientaActiva === "enlaces") {
+        if (atomoSeleccionado.estaActivo()) {
+            atomoSeleccionado.seleccionar(id);
+        }
+        
+        else if (herramientaActiva === "enlaces") {
             seleccionarAtomoParaEnlace(id);
         }
-
+            
         else if (herramientaActiva === "eliminar") {
             seleccionarAtomoParaEliminar(id);
         }
