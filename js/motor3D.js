@@ -526,7 +526,7 @@ function sincronizarAtomos() {
         renderizar();
 }
 
-    function renderizar() {
+function renderizar() {
 
         if (!renderizador || !escena || !camara) return;
 
@@ -739,6 +739,37 @@ function rotarCamara3D(dx, dy) {
 
     camara.lookAt(objetivoCamara);
 }
+
+function centrarCamaraEnAtomo(id) {
+
+    if (!camara || !objetivoCamara) return;
+
+    const esfera = esferasAtomos.get(id);
+
+    if (!esfera) return;
+
+    // Conservar la orientación y distancia
+    const desplazamiento = camara.position
+        .clone()
+        .sub(objetivoCamara);
+
+    // Cambiar rotacion
+    objetivoCamara.copy(esfera.position);
+
+    camara.position.copy(objetivoCamara)
+        .add(desplazamiento);
+
+    camara.lookAt(objetivoCamara);
+
+    renderizar();
+}
+
+document.addEventListener(
+    "biobuilder:atomo-central-cambiado",
+    evento => {
+        centrarCamaraEnAtomo(evento.detail.id);
+    }
+);
 
 function desplazarCamara3D(dx, dy) {
 
