@@ -3,26 +3,27 @@
 
 const atomoSeleccionado = (() => {
 
-    const boton = document.getElementById("atomo-seleccionado");
+    const boton = document.getElementById("posicion");
 
     let activo = false;
     let idCentral = null;
 
-    // Activar el modo de selección
     function activar() {
+
         activo = true;
+
         boton.classList.add("activo");
         boton.setAttribute("aria-pressed", "true");
     }
 
-    // Desactivar el modo de selección
     function desactivar() {
+
         activo = false;
+
         boton.classList.remove("activo");
         boton.setAttribute("aria-pressed", "false");
     }
 
-    // Seleccionar el átomo central
     function seleccionar(id) {
 
         idCentral = Number(id);
@@ -38,22 +39,21 @@ const atomoSeleccionado = (() => {
         );
     }
 
-    // Obtener el átomo central
     function obtener() {
         return idCentral;
     }
 
-    // Obtener el Id central
-    function obtenerId() {
-        return idCentral
-    }
-
-    // Comprobar si está activo
     function estaActivo() {
         return activo;
     }
 
-    // Evento del boton
+    function limpiar() {
+
+        idCentral = null;
+
+        desactivar();
+    }
+
     boton.addEventListener("click", () => {
 
         if (activo) {
@@ -64,18 +64,18 @@ const atomoSeleccionado = (() => {
 
     });
 
-    // Evento de seleccion
-    document.addEventListener("click", (evento) => {
+    document.addEventListener("click", evento => {
 
         if (!activo) return;
 
-        const elemento = evento.target.closest("[data-atomo-id]");
+        const elementoAtomo =
+            evento.target.closest("[data-atomo-id]");
 
-        if (!elemento) return;
+        if (!elementoAtomo) return;
 
         evento.stopPropagation();
 
-        seleccionar(elemento.dataset.atomoId);
+        seleccionar(elementoAtomo.dataset.atomoId);
 
     }, true);
 
@@ -84,8 +84,8 @@ const atomoSeleccionado = (() => {
         desactivar,
         seleccionar,
         obtener,
-        obtenerId,
-        estaActivo
+        estaActivo,
+        limpiar
     };
 
 })();
