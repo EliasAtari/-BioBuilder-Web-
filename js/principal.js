@@ -23,6 +23,7 @@ const vistaActual = document.getElementById("vista-actual");
 
 let herramientaActiva = null;
 let vistaActiva = "2D";
+
 let camara2D = {
     x: 0,
     y: 0,
@@ -44,7 +45,7 @@ const controles2D = {
 };
 
 function cambiarHerramienta(nombre) {
-    
+
     if (herramientaActiva === "agregar") {
         desactivarHerramientaAgregar();
     }
@@ -100,7 +101,7 @@ botonEnlace.addEventListener("click", () => {
     cambiarHerramienta("enlaces");
 
     estado.textContent =
-        "Crea un enlace simple, doble y triple, selecciona 2 atomos"
+        "Crea un enlace simple, doble y triple, selecciona 2 atomos";
 });
 
 botonEliminar.addEventListener("click", () => {
@@ -111,7 +112,7 @@ botonEliminar.addEventListener("click", () => {
 });
 
 function cambiarVista(modo) {
-    
+
     if (modo === "2D") {
 
         vistaActiva = "2D";
@@ -170,7 +171,7 @@ boton3D.addEventListener("click", () => {
 });
 
 function obtenerCoordenadas(evento) {
-    
+
     const punto = dibujo2D.createSVGPoint();
 
     punto.x = evento.clientX;
@@ -192,34 +193,30 @@ function obtenerCoordenadas(evento) {
     };
 }
 
-dibujo2D.addEventListener("click", (evento) => {
-    
+dibujo2D.addEventListener("click", evento => {
+
     if (vistaActiva !== "2D") return;
 
-        if (evento.button !== 0) return;
+    if (evento.button !== 0) return;
 
     if (controles2D.bloquearClick) {
         controles2D.bloquearClick = false;
         return;
     }
 
-    const atomoSeleccionado =
+    const elementoAtomo =
         evento.target.closest("[data-atomo-id]");
 
-    if (atomoSeleccionado) {
+    if (elementoAtomo) {
 
         const id = Number(
-            atomoSeleccionado.dataset.atomoId
+            elementoAtomo.dataset.atomoId
         );
 
-        if (atomoSeleccionado.estaActivo()) {
-            atomoSeleccionado.seleccionar(id);
-        }
-        
-        else if (herramientaActiva === "enlaces") {
+        if (herramientaActiva === "enlaces") {
             seleccionarAtomoParaEnlace(id);
         }
-            
+
         else if (herramientaActiva === "eliminar") {
             seleccionarAtomoParaEliminar(id);
         }
@@ -353,20 +350,20 @@ function crearEtiquetaAtomo(atomo, datos) {
 }
 
 function actualizarCamara2D() {
-    
+
     const ancho = dibujo2D.clientWidth;
     const alto = dibujo2D.clientHeight;
 
     if (ancho <= 0 || alto <= 0) return;
 
     if (!camara2D.inicializada) {
-        
+
         camara2D.anchoBase = ancho;
         camara2D.altoBase = alto;
 
         camara2D.x = ancho / 2;
         camara2D.y = alto / 2;
-      
+
         camara2D.inicializada = true;
     }
 
@@ -400,7 +397,7 @@ function calcularCentroPunteros(a, b) {
     };
 }
 
-dibujo2D.addEventListener("wheel", (evento) => {
+dibujo2D.addEventListener("wheel", evento => {
 
     if (vistaActiva !== "2D") return;
 
@@ -430,15 +427,16 @@ dibujo2D.addEventListener("wheel", (evento) => {
 
 }, { passive: false });
 
-
-dibujo2D.addEventListener("pointerdown", (evento) => {
+dibujo2D.addEventListener("pointerdown", evento => {
 
     if (vistaActiva !== "2D") return;
 
-    if (evento.pointerType === "mouse" &&
+    if (
+        evento.pointerType === "mouse" &&
         evento.button !== 0 &&
         evento.button !== 1 &&
-        evento.button !== 2) return;
+        evento.button !== 2
+    ) return;
 
     controles2D.bloquearClick = false;
 
@@ -453,7 +451,6 @@ dibujo2D.addEventListener("pointerdown", (evento) => {
 
         controles2D.arrastrando = false;
         controles2D.moviendo = false;
-
     }
 
     if (controles2D.punteros.size === 2) {
@@ -471,8 +468,7 @@ dibujo2D.addEventListener("pointerdown", (evento) => {
 
 });
 
-
-dibujo2D.addEventListener("pointermove", (evento) => {
+dibujo2D.addEventListener("pointermove", evento => {
 
     if (vistaActiva !== "2D") return;
 
@@ -530,7 +526,7 @@ dibujo2D.addEventListener("pointermove", (evento) => {
 
         const centroAnterior = calcularCentroPunteros(
             idA === evento.pointerId ? anterior : a,
-            idB === evento.pointerId ? anterior: b
+            idB === evento.pointerId ? anterior : b
         );
 
         const centroNuevo = calcularCentroPunteros(a, b);
@@ -565,7 +561,6 @@ dibujo2D.addEventListener("pointermove", (evento) => {
             coordenadasAntes.y - coordenadasDespues.y;
 
         actualizarCamara2D();
-
     }
 
 });
@@ -584,7 +579,6 @@ function finalizarPuntero2D(evento) {
 
         controles2D.arrastrando = false;
         controles2D.moviendo = false;
-
     }
 
     if (controles2D.punteros.size === 1) {
@@ -611,10 +605,10 @@ dibujo2D.addEventListener(
     finalizarPuntero2D
 );
 
-dibujo2D.addEventListener("contextmenu", (evento) => {
+dibujo2D.addEventListener("contextmenu", evento => {
     evento.preventDefault();
 });
-    
+
 function actualizarVista2D() {
 
     const ancho = dibujo2D.clientWidth;
@@ -749,9 +743,9 @@ function actualizarInterfaz() {
         conteo[atomo.elemento] =
             (conteo[atomo.elemento] || 0) + 1;
 
-            const hidrogenos = obtenerHidrogenosImplicitos(atomo);
+        const hidrogenos = obtenerHidrogenosImplicitos(atomo);
 
-            conteo.H = (conteo.H || 0) + hidrogenos;
+        conteo.H = (conteo.H || 0) + hidrogenos;
     });
 
     const orden = ["C", "H", "O", "N", "Cl", "S", "P", "F"];
@@ -765,7 +759,7 @@ function actualizarInterfaz() {
 }
 
 async function iniciarBioBuilder() {
-    
+
     cambiarVista("2D");
 
     actualizarInterfaz();
@@ -774,12 +768,14 @@ async function iniciarBioBuilder() {
     estado.textContent = "Sistema preparado";
 
     try {
+
         await gestorLogros.iniciar();
 
         estado.textContent = "Sistema preparado";
         console.log("Catálogo de logros cargado correctamente.");
 
     } catch (error) {
+
         estado.textContent = "Error al cargar los logros.";
 
         alert(
@@ -792,4 +788,3 @@ async function iniciarBioBuilder() {
 }
 
 iniciarBioBuilder();
-    
