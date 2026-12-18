@@ -43,6 +43,11 @@ const atomoSeleccionado = (() => {
         return idCentral;
     }
 
+    // Obtener el Id central
+    function obtenerId() {
+        return idCentral
+    }
+
     // Comprobar si está activo
     function estaActivo() {
         return activo;
@@ -79,6 +84,7 @@ const atomoSeleccionado = (() => {
         desactivar,
         seleccionar,
         obtener,
+        obtenerId,
         estaActivo
     };
 
