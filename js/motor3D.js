@@ -631,11 +631,6 @@ function configurarControles3D() {
             ) {
                 rotarCamara3D(dx, dy);
             }
-
-            else {
-                desplazarCamara3D(dx, dy);
-            }
-
         }
 
         else if (controles3D.punteros.size === 2) {
@@ -669,12 +664,7 @@ function configurarControles3D() {
                     .multiplyScalar(factor)
                     .add(objetivoCamara);
             }
-
-            desplazarCamara3D(
-                centroNuevo.x - centroAnterior.x,
-                centroNuevo.y - centroAnterior.y
-            );
-
+            
             controles3D.distanciaInicial = distanciaNueva;
         }
 
