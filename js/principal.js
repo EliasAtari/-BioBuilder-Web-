@@ -143,6 +143,9 @@ function cambiarVista(modo) {
 
         try {
 
+        const posiciones3D = PRECV.calcularPosiciones();
+            alert("PRECV funcionando. \nAtomos calculados: " + posiciones3D.size);
+            
             motor3D.iniciar();
             motor3D.ajustarTamaño();
             motor3D.sincronizarAtomos();
@@ -758,7 +761,7 @@ function actualizarInterfaz() {
         .join("") || "—";
 }
 
-async function iniciarBioBuilder() {
+function iniciarBioBuilder() {
 
     cambiarVista("2D");
 
@@ -766,24 +769,6 @@ async function iniciarBioBuilder() {
     actualizarVista2D();
 
     estado.textContent = "Sistema preparado";
-
-    try {
-
-        await gestorLogros.iniciar();
-
-        estado.textContent = "Sistema preparado";
-        console.log("Catálogo de logros cargado correctamente.");
-
-    } catch (error) {
-
-        estado.textContent = "Error al cargar los logros.";
-
-        alert(
-            "No se pudo iniciar el sistema de logros:\n" +
-            error.message
-        );
-    }
-
     console.log("BioBuilder WEB 2.1 iniciado.");
 }
 
