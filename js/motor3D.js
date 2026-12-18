@@ -803,7 +803,7 @@ function desplazarCamara3D(dx, dy) {
     camara.lookAt(objetivoCamara);
 }
     
-    function seleccionarAtomo3D(evento) {
+function seleccionarAtomo3D(evento) {
 
     if (typeof vistaActiva !== "undefined" &&
         vistaActiva !== "3D") return;
@@ -834,6 +834,14 @@ function desplazarCamara3D(dx, dy) {
 
     if (typeof herramientaActiva === "undefined") return;
 
+    if (atomoSeleccionado.estaActivo()) {
+
+    atomoSeleccionado.seleccionar(idAtomo);
+
+}
+
+else if (typeof herramientaActiva !== "undefined") {
+
     if (herramientaActiva === "enlaces") {
         seleccionarAtomoParaEnlace(idAtomo);
     }
@@ -842,6 +850,8 @@ function desplazarCamara3D(dx, dy) {
         seleccionarAtomoParaEliminar(idAtomo);
     }
 
+}
+    
     if (typeof actualizarInterfaz === "function") {
         actualizarInterfaz();
     }
