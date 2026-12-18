@@ -1,6 +1,8 @@
 
 "use strict";
 
+alert("Presentacion.js se está ejecutando");
+
 const presentacion = (() => {
 
     const CLAVE = "biobuilder_no_mostrar_presentacion";
