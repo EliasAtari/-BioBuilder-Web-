@@ -174,8 +174,6 @@ function calcularPosiciones() {
             recorrer(atomo, { x: 0, y: 0, z: 0 });
         }
 
-alert("Átomos posicionados: " + posiciones.size);
-    
         return posiciones;
     }
 
@@ -189,5 +187,3 @@ alert("Átomos posicionados: " + posiciones.size);
 })();
 
 window.PRECV = PRECV;
-
-alert("PRECV cargado correctamente");
