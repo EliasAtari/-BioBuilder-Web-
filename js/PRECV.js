@@ -30,7 +30,7 @@ const PRECV = (() => {
     };
   
     // Obtener geometría
-    function obtenerGeometria(cantidad) {
+function obtenerGeometria(cantidad) {
 
         return geometrías[cantidad] || null;
 
@@ -38,7 +38,7 @@ const PRECV = (() => {
 
   
   // Calcular longitud de un enlace
-  function calcularDistancia(elementoA, elementoB, orden = 1) {
+function calcularDistancia(elementoA, elementoB, orden = 1) {
 
         const radioA = radiosCovalentes[elementoA];
         const radioB = radiosCovalentes[elementoB];
