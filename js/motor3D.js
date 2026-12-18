@@ -116,35 +116,40 @@ const motor3D = (() => {
         renderizar();
     }
 
-    function crearEsfera(atomo) {
+    
+function crearEsfera(atomo) {
 
-        const datos = elementos[atomo.elemento];
+    const datos = elementos[atomo.elemento];
 
-        if (!datos) return null;
+    if (!datos) return null;
 
-        const geometria = new THREE.SphereGeometry(
-            radioAtomo, 32, 24
-        );
+    const escalaHidrogeno = atomo.elemento === "H"
+        ? obtenerEscalaHidrogeno()
+        : 1;
 
-        const material = new THREE.MeshStandardMaterial({
-            color: datos.color,
-            roughness: 0.35,
-            metalness: 0.05
-        });
+    const geometria = new THREE.SphereGeometry(
+        radioAtomo * escalaHidrogeno, 32, 24
+    );
 
-        const esfera = new THREE.Mesh(
-            geometria,
-            material
-        );
+    const material = new THREE.MeshStandardMaterial({
+        color: datos.color,
+        roughness: 0.35,
+        metalness: 0.05
+    });
 
-        esfera.userData.atomoId = atomo.id;
+    const esfera = new THREE.Mesh(
+        geometria,
+        material
+    );
 
-        escena.add(esfera);
+    esfera.userData.atomoId = atomo.id;
 
-        return esfera;
-    }
+    escena.add(esfera);
 
-    function crearEsferaHidrogeno(hidrogeno) {
+    return esfera;
+}
+
+function crearEsferaHidrogeno(hidrogeno) {
 
     const datos = elementos.H;
 
