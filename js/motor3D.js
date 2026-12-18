@@ -179,14 +179,14 @@ function crearEsferaHidrogeno(hidrogeno) {
     return esfera;
     }
 
-    function obtenerEscalaHidrogeno() {
+ function obtenerEscalaHidrogeno() {
 
     const tamaño = localStorage.getItem("bb_hidrogenos");
 
     return tamaño === "si" ? 0.55 : 1;
     }
     
-    function posicionarEsfera(esfera, atomo) {
+function posicionarEsfera(esfera, atomo) {
         
     if (typeof camara2D === "undefined" ||
         !camara2D.anchoBase ||
@@ -206,7 +206,7 @@ function crearEsferaHidrogeno(hidrogeno) {
       );
     }
 
-    function posicionarHidrogeno(esfera, hidrogeno, atomoPadre, indice, total) {
+function posicionarHidrogeno(esfera, hidrogeno, atomoPadre, indice, total) {
 
     const ancho = camara2D.anchoBase;
     const alto = camara2D.altoBase;
@@ -393,7 +393,7 @@ function sincronizarEnlaces() {
     });
 }
     
-    function sincronizarHidrogenosImplicitos() {
+function sincronizarHidrogenosImplicitos() {
 
     if (typeof atomosImplicitos === "undefined") return;
     if (typeof atomos === "undefined") return;
@@ -447,10 +447,29 @@ function sincronizarEnlaces() {
     sincronizarEnlacesImplicitos();
     }
 
- function actualizarTamañoHidrogenos() {
+    
+function actualizarTamañoHidrogenos() {
 
     const escalaHidrogeno = obtenerEscalaHidrogeno();
 
+    // Normales
+    for (const atomo of atomos) {
+
+        if (atomo.elemento !== "H") continue;
+
+        const esfera = esferasAtomos.get(atomo.id);
+
+        if (!esfera) continue;
+
+        esfera.geometry.dispose();
+
+        esfera.geometry = new THREE.SphereGeometry(
+            radioAtomo * escalaHidrogeno,
+            32,
+            24
+        );
+    }
+    // Implicitos
     for (const esfera of esferasHidrogenos.values()) {
 
         esfera.geometry.dispose();
@@ -463,8 +482,8 @@ function sincronizarEnlaces() {
     }
 
     renderizar();
- }
-    
+}
+
 function sincronizarAtomos() {
 
         if (!escena || typeof atomos === "undefined") return;
